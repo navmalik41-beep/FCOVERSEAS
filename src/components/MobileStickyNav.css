@@ -1,0 +1,42 @@
+.mobile-sticky-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1001; /* Above footer and floating wa when intersecting */
+  display: none;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease-in-out;
+  transform: translateY(100%);
+}
+
+.mobile-sticky-nav.visible {
+  transform: translateY(0);
+}
+
+.sticky-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 0;
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+
+.call-btn {
+  background-color: var(--color-navy-dark);
+}
+
+.wa-btn {
+  background-color: #25D366;
+}
+
+@media (max-width: 768px) {
+  .mobile-sticky-nav {
+    display: flex;
+  }
+}
