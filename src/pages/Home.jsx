@@ -33,7 +33,12 @@ const Home = () => {
     { name: "Lufthansa", logo: "https://pics.avs.io/200/200/LH.png" },
     { name: "British Airways", logo: "https://pics.avs.io/200/200/BA.png" },
     { name: "Singapore Airlines", logo: "https://pics.avs.io/200/200/SQ.png" },
-    { name: "Etihad", logo: "https://pics.avs.io/200/200/EY.png" }
+    { name: "Etihad", logo: "https://pics.avs.io/200/200/EY.png" },
+    { name: "Virgin Atlantic", logo: "https://pics.avs.io/200/200/VS.png" },
+    { name: "Cathay Pacific", logo: "https://pics.avs.io/200/200/CX.png" },
+    { name: "Turkish Airlines", logo: "https://pics.avs.io/200/200/TK.png" },
+    { name: "Korean Air", logo: "https://pics.avs.io/200/200/KE.png" },
+    { name: "Japan Airlines", logo: "https://pics.avs.io/200/200/JL.png" }
   ];
 
   const processes = [

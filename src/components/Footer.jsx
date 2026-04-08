@@ -60,7 +60,10 @@ const Footer = () => {
             </div>
             <div className="contact-item">
               <Mail size={18} className="text-gold" />
-              <a href="mailto:info.chemoverseas@gmail.com">info.chemoverseas@gmail.com</a>
+              <div>
+                <a href="mailto:info.chemoverseas@gmail.com">info.chemoverseas@gmail.com</a><br />
+                <a href="mailto:chemoverseas9@gmail.com">chemoverseas9@gmail.com</a>
+              </div>
             </div>
             <div className="contact-item mt-4">
               <MapPin size={18} className="text-gold flex-shrink" />

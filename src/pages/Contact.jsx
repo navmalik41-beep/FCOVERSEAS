@@ -78,7 +78,8 @@ const Contact = () => {
                 <div className="info-icon"><Mail size={24} /></div>
                 <div className="info-content">
                   <h4>Email Address</h4>
-                  <a href="mailto:info.chemoverseas@gmail.com" className="text-muted hover-gold">info.chemoverseas@gmail.com</a>
+                  <a href="mailto:info.chemoverseas@gmail.com" className="text-muted hover-gold">info.chemoverseas@gmail.com</a><br />
+                  <a href="mailto:chemoverseas9@gmail.com" className="text-muted hover-gold">chemoverseas9@gmail.com</a>
                 </div>
               </div>
 
