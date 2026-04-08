@@ -57,6 +57,13 @@
   gap: 40px;
 }
 
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+}
+
 .stat-item h3 {
   font-size: 2.5rem;
   color: var(--color-gold);
@@ -72,11 +79,93 @@
   width: 2px;
   height: 60px;
   background-color: rgba(255, 255, 255, 0.1);
+  margin: 0 16px;
 }
 
 .section-title {
   font-size: 2.5rem;
   font-weight: 700;
+}
+
+.about-preview {
+  background-color: var(--color-navy);
+}
+
+/* ABOUT PREVIEW SPLIT LAYOUT */
+.bg-white {
+  background-color: #ffffff;
+}
+
+.flex-center-mobile {
+  align-items: center;
+  gap: 60px;
+}
+
+.about-preview-img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  object-fit: cover;
+  min-height: 480px;
+}
+
+.about-preview-title {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--color-navy-dark);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.about-preview-subtitle {
+  font-size: 3.5rem;
+  font-weight: 400;
+  color: #94a3b8;
+  line-height: 1.1;
+  margin-bottom: 32px;
+}
+
+.about-preview-text {
+  font-size: 1.1rem;
+  color: #475569;
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.about-stats-row {
+  display: flex;
+  gap: 60px;
+  margin: 40px 0;
+}
+
+.about-stat h3 {
+  font-size: 2.8rem;
+  color: var(--color-gold);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.about-stat p {
+  font-size: 0.9rem;
+  color: var(--color-navy-dark);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.about-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-navy-dark);
+  font-weight: 600;
+  border-bottom: 2px solid var(--color-navy-dark);
+  padding-bottom: 4px;
+  transition: var(--transition-smooth);
+}
+
+.about-read-more:hover {
+  color: var(--color-gold);
+  border-color: var(--color-gold);
 }
 
 .bg-light-navy {
@@ -257,11 +346,21 @@
 
 @media (max-width: 1024px) {
   .hero-title { font-size: 3rem; }
+  .hero-stats {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .about-preview-title, .about-preview-subtitle {
+    font-size: 2.5rem;
+  }
+  .partners-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (max-width: 768px) {
+  .hero { min-height: 100vh; height: auto; }
   .hero-title { font-size: 2.2rem; }
-  .business-card { padding: 30px 20px; }
+  .hero-desc { font-size: 1rem; max-width: 100%; }
+  .hero-content { padding-top: 120px; padding-bottom: 40px; }
   .hero-actions { 
     flex-direction: column;
     width: 100%;
@@ -276,14 +375,48 @@
     justify-content: center;
     gap: 20px;
   }
-  .stat-divider {
-    display: none;
-  }
-  .hero-content {
-    text-align: center;
-  }
+  .stat-divider { display: none; }
+  .stat-item h3 { font-size: 1.8rem; }
+  .hero-content { text-align: center; }
+  .hero-desc { margin-left: auto; margin-right: auto; }
+
+  /* About Preview */
+  .about-preview-title, .about-preview-subtitle { font-size: 2rem; }
+  .about-preview-img { min-height: 280px; }
+  .about-stats-row { gap: 30px; }
+  .about-stat h3 { font-size: 2rem; }
+  .flex-center-mobile { gap: 30px; }
+
+  /* Services */
+  .service-card { padding: 30px 20px; }
+  .section-title { font-size: 1.8rem; }
+
+  /* Partners */
+  .partners-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .partner-logo { font-size: 0.9rem; height: 80px; }
+
+  /* Process */
+  .process-num { font-size: 2.2rem; }
+  .process-title { font-size: 1.1rem; }
+
+  /* Business Card */
+  .business-card { padding: 30px 20px; }
+  .benefit-item { font-size: 0.9rem; }
+
+  /* Blog */
+  .blog-content { padding: 20px; }
+  .blog-content h3 { font-size: 1.2rem; }
+
+  /* Testimonials */
+  .testimonial-card { padding: 24px 20px; }
 }
 
 @media (max-width: 480px) {
-  .hero-title { font-size: 2rem; }
+  .hero-title { font-size: 1.8rem; }
+  .hero-subtitle { font-size: 0.75rem; letter-spacing: 1px; }
+  .about-preview-title, .about-preview-subtitle { font-size: 1.6rem; }
+  .about-stat h3 { font-size: 1.8rem; }
+  .about-stats-row { flex-direction: column; gap: 20px; }
+  .partners-grid { grid-template-columns: 1fr; }
+  .stat-item { flex-direction: column; text-align: center; gap: 8px; }
 }

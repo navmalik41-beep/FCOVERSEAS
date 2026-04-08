@@ -9,7 +9,9 @@ import MobileStickyNav from './components/MobileStickyNav';
 const Home = lazy(() => import('./pages/Home'));
 const About = lazy(() => import('./pages/About'));
 const Services = lazy(() => import('./pages/Services'));
+const ServiceDetails = lazy(() => import('./pages/ServiceDetails'));
 const Blog = lazy(() => import('./pages/Blog'));
+const BlogDetails = lazy(() => import('./pages/BlogDetails'));
 const Contact = lazy(() => import('./pages/Contact'));
 
 // Loading Fallback Component
@@ -31,7 +33,9 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/services" element={<Services />} />
+                <Route path="/services/:id" element={<ServiceDetails />} />
                 <Route path="/news" element={<Blog />} />
+                <Route path="/news/:id" element={<BlogDetails />} />
                 <Route path="/contact" element={<Contact />} />
               </Routes>
             </Suspense>

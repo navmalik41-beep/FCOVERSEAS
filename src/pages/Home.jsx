@@ -4,7 +4,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   CheckCircle, Globe, GraduationCap, Briefcase, 
-  Building, FileText, Users, ArrowRight, Star
+  Building, FileText, Users, ArrowRight, Star,
+  Award, HeartHandshake
 } from 'lucide-react';
 import './Home.css';
 
@@ -16,12 +17,12 @@ const Home = () => {
   }, []);
 
   const services = [
-    { icon: <Globe size={32} />, title: "Tourist Visa Assistance", desc: "Hassle-free tourist visas to explore your favorite destinations.", bgImage: "/images/bg_tourist.png" },
-    { icon: <GraduationCap size={32} />, title: "Student Visa Counseling", desc: "Expert guidance for your international academic journey.", bgImage: "/images/bg_student.png" },
-    { icon: <Briefcase size={32} />, title: "Work Visa Processing", desc: "Fast-track solutions for global employment opportunities.", bgImage: "/images/bg_work.png" },
-    { icon: <Building size={32} />, title: "Business Visa Services", desc: "Seamless visa processing for your corporate travel needs.", bgImage: "/images/bg_business.png" },
-    { icon: <FileText size={32} />, title: "Documentation", desc: "Complete file preparation and document verification.", bgImage: "/images/bg_documentation.png" },
-    { icon: <Users size={32} />, title: "Interview Guidance", desc: "Prepare confidently with our mock interview sessions.", bgImage: "/images/bg_interview.png" }
+    { id: "tourist", icon: <Globe size={32} />, title: "Tourist Visa Assistance", desc: "Hassle-free tourist visas to explore your favorite destinations.", bgImage: "/images/bg_tourist.png" },
+    { id: "student", icon: <GraduationCap size={32} />, title: "Student Visa Counseling", desc: "Expert guidance for your international academic journey.", bgImage: "/images/bg_student.png" },
+    { id: "work", icon: <Briefcase size={32} />, title: "Work Visa Processing", desc: "Fast-track solutions for global employment opportunities.", bgImage: "/images/bg_work.png" },
+    { id: "business", icon: <Building size={32} />, title: "Business Visa Services", desc: "Seamless visa processing for your corporate travel needs.", bgImage: "/images/bg_business.png" },
+    { id: "documentation", icon: <FileText size={32} />, title: "Documentation", desc: "Complete file preparation and document verification.", bgImage: "/images/bg_documentation.png" },
+    { id: "interview", icon: <Users size={32} />, title: "Interview Guidance", desc: "Prepare confidently with our mock interview sessions.", bgImage: "/images/bg_interview.png" }
   ];
 
   const partners = [
@@ -109,13 +110,19 @@ const Home = () => {
 
             <div className="hero-stats">
               <div className="stat-item">
-                <h3>98%</h3>
-                <p>Success Rate</p>
+                <Award size={48} className="text-gold" />
+                <div>
+                  <h3>98%</h3>
+                  <p>Success Rate</p>
+                </div>
               </div>
               <div className="stat-divider"></div>
               <div className="stat-item">
-                <h3>5000+</h3>
-                <p>Happy Clients</p>
+                <HeartHandshake size={48} className="text-gold" />
+                <div>
+                  <h3>5000+</h3>
+                  <p>Happy Clients</p>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -123,17 +130,47 @@ const Home = () => {
       </section>
 
       {/* ABOUT PREVIEW */}
-      <section className="section-padding about-preview">
-        <div className="container flex-center flex-col text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+      <section className="section-padding bg-white">
+        <div className="container grid-cols-2 flex-center-mobile">
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
+            className="about-image-wrapper"
           >
-            <h2 className="section-title">More Than Consultants. <span className="text-gold">We Are Your Guides.</span></h2>
-            <p className="max-w-3xl text-muted mt-4">
-              With years of experience in the immigration industry, Chem Overseas assures utmost transparency, trust, and a dedicated approach to ensure your application stands the best chance of success.
+            <img src="/images/bg_office.png" alt="Chem Overseas Office" className="about-preview-img" />
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="about-preview-content"
+          >
+            <h2 className="about-preview-title">More Than Consultants.</h2>
+            <h2 className="about-preview-subtitle">We Are Your Guides.</h2>
+            
+            <p className="about-preview-text">
+              At Chem Overseas, we understand that a visa is not just a stamp on a passport; it is the key to a new chapter in your life. Whether you are a student aspiring for global education, a professional seeking international growth, or a traveler chasing new horizons, we stand by your side.
             </p>
+            <p className="about-preview-text">
+              Our approach is rooted in transparency, ethics, and meticulous attention to detail. We navigate the complexities of immigration laws so you can focus on your destination.
+            </p>
+
+            <div className="about-stats-row">
+              <div className="about-stat">
+                <h3>10+</h3>
+                <p>YEARS EXPERIENCE</p>
+              </div>
+              <div className="about-stat">
+                <h3>24/7</h3>
+                <p>SUPPORT</p>
+              </div>
+            </div>
+
+            <Link to="/about" className="about-read-more">
+              Read Our Story <ArrowRight size={18} />
+            </Link>
           </motion.div>
         </div>
       </section>
@@ -160,7 +197,7 @@ const Home = () => {
                 <div className="service-icon">{srv.icon}</div>
                 <h3 className="service-title">{srv.title}</h3>
                 <p className="service-desc">{srv.desc}</p>
-                <Link to="/services" className="service-link">Read More <ArrowRight size={16} /></Link>
+                <Link to={`/services/${srv.id}`} className="service-link">Read More <ArrowRight size={16} /></Link>
               </motion.div>
             ))}
           </div>

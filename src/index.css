@@ -57,6 +57,7 @@ button {
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 24px;
+  width: 100%;
 }
 
 .section-padding {
@@ -121,20 +122,32 @@ button {
 }
 
 @media (max-width: 768px) {
-  .grid-cols-2, .grid-cols-3, .grid-cols-4 { grid-template-columns: 1fr; }
-  .section-padding { padding: 60px 0; }
-  h2.section-title { font-size: 2rem; }
-  .page-header h1 { font-size: 2.2rem; }
+  .container { padding: 0 16px; }
+  .grid-cols-2, .grid-cols-3, .grid-cols-4 { grid-template-columns: 1fr; gap: 24px; }
+  .section-padding { padding: 50px 0; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.6rem; }
+  h2.section-title { font-size: 1.8rem; }
+  .page-header h1 { font-size: 2rem; }
   .page-header { padding: 100px 0 40px; }
+  .page-header p { font-size: 0.95rem; }
   .flex-between { flex-direction: column; text-align: center; gap: 16px; }
   .flex-center.gap-4 { flex-direction: column; width: 100%; }
   .flex-center.gap-4 .btn-primary, 
   .flex-center.gap-4 .btn-outline { width: 100%; text-align: center; }
+  .btn-primary, .btn-outline { 
+    padding: 12px 24px; 
+    font-size: 0.95rem;
+    text-align: center;
+  }
 }
 
 @media (max-width: 480px) {
+  .container { padding: 0 12px; }
   .section-padding { padding: 40px 0; }
-  h2.section-title { font-size: 1.8rem; }
+  h2.section-title { font-size: 1.6rem; }
+  .page-header { padding: 90px 0 30px; }
+  .page-header h1 { font-size: 1.8rem; }
 }
 
 .flex-center {

@@ -2,38 +2,14 @@ import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Calendar, User, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { newsData } from '../data/news';
 
 const Blog = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const posts = [
-    {
-      id: 1,
-      title: "Work in Europe: Fast-track Schengen Work Permit",
-      excerpt: "If you're seeking opportunities in Europe, learn how to bypass the standard 4-5 months processing time. We explore fast-track options that can secure your visa and work permit in just 1 month.",
-      date: "Oct 24, 2026",
-      author: "Immigration Team",
-      category: "Work Visa"
-    },
-    {
-      id: 2,
-      title: "Top 5 Mistakes to Avoid During a US Visitor Visa Interview",
-      excerpt: "The US B1/B2 visa interview can be daunting. We break down the most common pitfalls applicants make and how to answer the consular officer with confidence.",
-      date: "Oct 18, 2026",
-      author: "Visa Expert",
-      category: "Tourist Visa"
-    },
-    {
-      id: 3,
-      title: "Canadian Student Visa: Post-Graduation Work Permit Rules 2026",
-      excerpt: "Canada remains a top destination for students. Stay updated on the latest policy changes regarding the PGWP and how it affects your pathway to PR.",
-      date: "Sep 30, 2026",
-      author: "Education Counselor",
-      category: "Student Visa"
-    }
-  ];
+  const posts = newsData;
 
   return (
     <>
@@ -63,10 +39,10 @@ const Blog = () => {
                     <span className="flex items-center gap-1"><User size={14} /> {post.author}</span>
                   </div>
                   <h3 className="mb-3 text-2xl font-bold hover:text-gold transition-colors text-white">
-                    <Link to="#">{post.title}</Link>
+                    <Link to={`/news/${post.id}`}>{post.title}</Link>
                   </h3>
                   <p className="mb-6 flex-grow" style={{ color: 'rgba(255, 255, 255, 0.9)' }}>{post.excerpt}</p>
-                  <Link to="#" className="text-gold font-semibold flex items-center gap-2 hover:underline w-fit">
+                  <Link to={`/news/${post.id}`} className="text-gold font-semibold flex items-center gap-2 hover:underline w-fit">
                     Read Full Article <ArrowRight size={16} />
                   </Link>
                 </div>

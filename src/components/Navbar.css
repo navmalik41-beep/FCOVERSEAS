@@ -30,8 +30,10 @@
   color: var(--color-white);
 }
 
-.logo-icon {
-  color: var(--color-gold);
+.logo-image {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
 }
 
 .navbar-menu {
@@ -50,6 +52,9 @@
   color: var(--color-text);
   font-size: 1rem;
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .navbar-links a::after {

@@ -1,0 +1,238 @@
+.bg-white {
+  background-color: #ffffff;
+}
+
+.about-dark-banner {
+  background-color: var(--color-navy-dark);
+  padding: 160px 0 80px;
+}
+
+.about-banner-text {
+  color: var(--color-white);
+  font-size: 2.2rem;
+  line-height: 1.5;
+  font-weight: 600;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.mission-img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  object-fit: cover;
+  min-height: 400px;
+}
+
+.about-core-values {
+  background-color: #f8fafc;
+  padding: 100px 0;
+  text-align: center;
+}
+
+.core-values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-top: 50px;
+}
+
+.core-value-card {
+  background-color: #ffffff;
+  padding: 50px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.core-value-icon {
+  width: 60px;
+  height: 60px;
+  background-color: rgba(212, 175, 55, 0.1);
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  color: var(--color-gold);
+}
+
+.core-value-title {
+  font-size: 1.4rem;
+  color: var(--color-navy-dark);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.core-value-desc {
+  color: #64748b;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Why Choose Us Section */
+.why-choose-us {
+  padding: 100px 0;
+  background-color: #ffffff;
+}
+
+.why-choose-title {
+  text-align: center;
+  font-size: 2.8rem;
+  color: var(--color-navy-dark);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.why-choose-subtitle {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #64748b;
+  font-weight: 500;
+  margin-bottom: 80px;
+}
+
+.why-choose-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 60px 80px;
+}
+
+.why-reason {
+  display: flex;
+  gap: 24px;
+}
+
+.why-reason-icon {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  background-color: #f1f5f9;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-navy-dark);
+}
+
+.why-reason-title {
+  font-size: 1.5rem;
+  color: var(--color-navy-dark);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.why-reason-desc {
+  color: #64748b;
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+/* Experience Section */
+.about-experience {
+  padding: 100px 0;
+  background-color: #f8fafc;
+  text-align: center;
+}
+
+.experience-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 60px;
+}
+
+.exp-stat-box {
+  background-color: #ffffff;
+  padding: 50px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.exp-stat-num {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--color-gold);
+}
+
+/* Business Opportunity */
+.about-business {
+  padding: 100px 0;
+  background-color: #fdfbf7;
+  text-align: center;
+}
+
+.business-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin-top: 60px;
+  text-align: left;
+}
+
+.biz-card {
+  background-color: #ffffff;
+  padding: 40px 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  border: 1px solid rgba(0,0,0,0.02);
+}
+
+.biz-icon {
+  margin-bottom: 24px;
+}
+
+.biz-title {
+  font-size: 1.4rem;
+  color: var(--color-navy-dark);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.biz-desc {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.business-cta {
+  margin-top: 60px;
+}
+
+/* Responsiveness */
+@media (max-width: 1024px) {
+  .core-values-grid { grid-template-columns: repeat(2, 1fr); }
+  .business-cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-choose-title { font-size: 2.4rem; }
+}
+
+@media (max-width: 768px) {
+  .about-dark-banner { padding: 120px 0 50px; }
+  .about-banner-text { font-size: 1.4rem; line-height: 1.6; }
+  .mission-img { min-height: 260px; }
+  .core-values-grid { grid-template-columns: 1fr; gap: 20px; }
+  .core-value-card { padding: 30px 20px; }
+  .core-value-title { font-size: 1.2rem; }
+  .why-choose-us { padding: 60px 0; }
+  .why-choose-title { font-size: 2rem; text-align: center; }
+  .why-choose-subtitle { font-size: 1rem; margin-bottom: 40px; }
+  .why-choose-grid { grid-template-columns: 1fr; gap: 40px; }
+  .why-reason { flex-direction: column; gap: 16px; }
+  .why-reason-title { font-size: 1.25rem; }
+  .why-reason-desc { font-size: 0.95rem; }
+  .about-experience { padding: 60px 0; }
+  .experience-stats-grid { grid-template-columns: 1fr; gap: 20px; }
+  .exp-stat-box { padding: 30px 20px; }
+  .exp-stat-num { font-size: 2.8rem; }
+  .about-business { padding: 60px 0; }
+  .business-cards-grid { grid-template-columns: 1fr; gap: 20px; }
+  .biz-card { padding: 30px 20px; }
+  .biz-title { font-size: 1.2rem; }
+}
+
+@media (max-width: 480px) {
+  .about-dark-banner { padding: 100px 0 40px; }
+  .about-banner-text { font-size: 1.2rem; }
+  .why-choose-title { font-size: 1.6rem; }
+  .exp-stat-num { font-size: 2.2rem; }
+  .core-value-icon { width: 50px; height: 50px; }
+}

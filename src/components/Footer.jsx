@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Plane, Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin } from 'lucide-react';
 import './Footer.css';
 
 const Footer = () => {
@@ -11,8 +11,7 @@ const Footer = () => {
           {/* Brand Info */}
           <div className="footer-brand">
             <Link to="/" className="footer-logo">
-              <Plane className="logo-icon" size={28} />
-              <span className="logo-text">Chem <span className="text-gold">Overseas</span></span>
+              <img src="/logo.png" alt="Chem Overseas Logo" className="logo-image" />
             </Link>
             <p className="footer-desc">
               Trusted Visa Consultant in India. We help you navigate the world with confidence and expertise in visa & immigration services.

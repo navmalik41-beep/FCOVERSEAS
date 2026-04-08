@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Shield, Award, Users, Globe2 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Shield, Award, Users, Globe2, TrendingUp, BookOpen, CreditCard, LayoutTemplate, Phone, Gift, Rocket, Handshake, Target, Heart } from 'lucide-react';
+import './About.css';
 
 const About = () => {
   useEffect(() => {
@@ -12,71 +12,207 @@ const About = () => {
     <>
       <Helmet>
         <title>About Us | Chem Overseas</title>
-        <meta name="description" content="Learn more about Chem Overseas. We are more than consultants, we are your guides with a proven 98% success rate." />
+        <meta name="description" content="Learn more about Chem Overseas. The principles that guide everything we do with a proven track record of visa success." />
       </Helmet>
 
-      <div className="page-header">
-        <div className="container">
-          <h1>About <span className="text-gold">Chem Overseas</span></h1>
-          <p>More Than Consultants. We Are Your Guides.</p>
+      {/* DARK BANNER */}
+      <section className="about-dark-banner">
+        <div className="container text-center">
+          <h2 className="about-banner-text">
+            Your trusted partner in visa consultation and immigration services. We turn travel dreams into reality with expertise, integrity, and personalized care.
+          </h2>
         </div>
-      </div>
+      </section>
 
-      <section className="section-padding">
-        <div className="container">
-          <div className="grid-cols-2" style={{ alignItems: 'center' }}>
-            <div>
-              <h2 className="mb-6 font-bold text-3xl">Trusted Visa Consultant in <span className="text-gold">India</span></h2>
-              <p className="text-muted mb-4">
-                Operating with a core philosophy of transparency, integrity, and client success, Chem Overseas has grown into one of the most trusted visa and immigration consultancies. We understand that applying for a visa can be a complex and stressful process. That's why our expert team is dedicated to providing personalized guidance to individuals, families, and businesses.
-              </p>
-              <p className="text-muted mb-8">
-                Whether you're looking to study abroad, work internationally, travel for leisure, or establish a business, we ensure that your documentation is flawless and your application stands the maximum chance of approval.
-              </p>
-              
-              <div className="grid-cols-2" style={{ gap: '20px', marginBottom: '40px' }}>
-                <div className="flex items-center gap-3">
-                  <Shield className="text-gold" size={24} />
-                  <span className="font-semibold text-lg">100% Secure & Transparent</span>
+      {/* OUR MISSION */}
+      <section className="section-padding bg-white">
+        <div className="container grid-cols-2" style={{ alignItems: 'center', gap: '60px' }}>
+          <div className="mission-image-wrapper">
+            <img src="/images/bg_interview.png" alt="Our Mission" className="mission-img" />
+          </div>
+          <div className="mission-content" style={{ textAlign: 'left' }}>
+            <h2 className="why-choose-title" style={{ color: 'var(--color-navy-dark)', marginBottom: '24px', textAlign: 'left' }}>Our Mission</h2>
+            <p className="about-preview-text" style={{ marginBottom: '24px', fontSize: '1.05rem', lineHeight: 1.7, color: '#475569' }}>
+              At Chem Overseas, our mission is to provide exceptional visa consultation and immigration services that empower individuals to achieve their travel and career aspirations. We are committed to delivering transparent, ethical, and personalized guidance throughout every step of the visa application process.
+            </p>
+            <p className="about-preview-text" style={{ marginBottom: '40px', fontSize: '1.05rem', lineHeight: 1.7, color: '#475569' }}>
+              We believe that every journey begins with trust. That's why we prioritize building strong relationships with our clients, understanding their unique needs, and providing tailored solutions that ensure the highest success rates.
+            </p>
+
+            <div style={{ display: 'flex', gap: '30px', alignItems: 'center', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div style={{ width: 40, height: 40, borderRadius: '50%', backgroundColor: '#fdfbf7', border: '1px solid #d4af37', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Target size={20} className="text-gold" />
                 </div>
-                <div className="flex items-center gap-3">
-                  <Award className="text-gold" size={24} />
-                  <span className="font-semibold text-lg">Govt. Approved</span>
-                </div>
+                <span style={{ color: '#475569', fontWeight: 500 }}>Goal-Oriented</span>
               </div>
-
-              <Link to="/contact" className="btn-primary">Talk to an Expert</Link>
-            </div>
-            
-            <div className="img-card" style={{ position: 'relative', height: '100%', minHeight: '400px', borderRadius: '12px', overflow: 'hidden', backgroundImage: 'url(/images/bg_office.png)' }}>
-              {/* Optional text or entirely image */}
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div style={{ width: 40, height: 40, borderRadius: '50%', backgroundColor: '#fdfbf7', border: '1px solid #d4af37', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Heart size={20} className="text-gold" />
+                </div>
+                <span style={{ color: '#475569', fontWeight: 500 }}>Client-Focused</span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div style={{ width: 40, height: 40, borderRadius: '50%', backgroundColor: '#fdfbf7', border: '1px solid #d4af37', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Shield size={20} className="text-gold" />
+                </div>
+                <span style={{ color: '#475569', fontWeight: 500 }}>Ethical Practices</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="section-padding bg-light-navy">
+      {/* CORE VALUES */}
+      <section className="about-core-values">
         <div className="container">
-          <div className="text-center mb-12">
-            <h2 className="section-title">Why Choose <span className="text-gold">Us?</span></h2>
-          </div>
+          <h2 className="why-choose-title">Our Core Values</h2>
+          <p className="why-choose-subtitle">The principles that guide everything we do at Chem Overseas.</p>
           
-          <div className="grid-cols-3">
-            <div className="service-card img-card text-center" style={{ backgroundImage: 'url(/images/bg_business.png)' }}>
-              <Users className="text-gold mx-auto mb-4" size={40} />
-              <h3 className="mb-4 text-xl">5000+ Happy Clients</h3>
-              <p className="text-white" style={{ opacity: 0.9 }}>Our track record speaks for itself. We've helped thousands achieve their travel dreams.</p>
+          <div className="core-values-grid">
+            <div className="core-value-card">
+              <div className="core-value-icon"><Shield size={28} /></div>
+              <h3 className="core-value-title">Integrity</h3>
+              <p className="core-value-desc">We operate with complete transparency and honesty in all our dealings.</p>
             </div>
-            <div className="service-card img-card text-center" style={{ backgroundImage: 'url(/images/bg_interview.png)' }}>
-              <Shield className="text-gold mx-auto mb-4" size={40} />
-              <h3 className="mb-4 text-xl">98% Success Rate</h3>
-              <p className="text-white" style={{ opacity: 0.9 }}>Rigorous profile assessment ensures high approval rates for our clients.</p>
+            <div className="core-value-card">
+              <div className="core-value-icon"><Award size={28} /></div>
+              <h3 className="core-value-title">Excellence</h3>
+              <p className="core-value-desc">We strive for the highest standards in every service we provide.</p>
             </div>
-            <div className="service-card img-card text-center" style={{ backgroundImage: 'url(/images/bg_tourist.png)' }}>
-              <Globe2 className="text-gold mx-auto mb-4" size={40} />
-              <h3 className="mb-4 text-xl">Global Reach</h3>
-              <p className="text-white" style={{ opacity: 0.9 }}>Expertise in visas for USA, UK, Canada, Europe, Australia, and numerous other countries.</p>
+            <div className="core-value-card">
+              <div className="core-value-icon"><Users size={28} /></div>
+              <h3 className="core-value-title">Dedication</h3>
+              <p className="core-value-desc">We are committed to your success with personalized attention and support.</p>
             </div>
+            <div className="core-value-card">
+              <div className="core-value-icon"><Globe2 size={28} /></div>
+              <h3 className="core-value-title">Expertise</h3>
+              <p className="core-value-desc">Deep knowledge of visa regulations and immigration processes worldwide.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* WHY CHOOSE US */}
+      <section className="why-choose-us">
+        <div className="container">
+          <h2 className="why-choose-title">Why Choose Chem Overseas</h2>
+          <p className="why-choose-subtitle">Discover what makes us the preferred choice for visa consultation in India.</p>
+          
+          <div className="why-choose-grid">
+            <div className="why-reason">
+              <div className="why-reason-icon"><TrendingUp size={24} /></div>
+              <div>
+                <h3 className="why-reason-title">High Visa Success Rate</h3>
+                <p className="why-reason-desc">Our proven track record speaks for itself. Chem Overseas boasts an exceptional visa approval rate, thanks to our meticulous application preparation and deep understanding of immigration policies. We are committed to maximizing your chances of success.</p>
+              </div>
+            </div>
+            
+            <div className="why-reason">
+              <div className="why-reason-icon"><Shield size={24} /></div>
+              <div>
+                <h3 className="why-reason-title">Transparent & Ethical Process</h3>
+                <p className="why-reason-desc">We believe in complete transparency. From initial consultation to final visa approval, you'll be informed every step of the way. Our ethical practices ensure there are no hidden costs or surprises, building trust and peace of mind.</p>
+              </div>
+            </div>
+
+            <div className="why-reason">
+              <div className="why-reason-icon"><Handshake size={24} /></div>
+              <div>
+                <h3 className="why-reason-title">Personalized Case Guidance</h3>
+                <p className="why-reason-desc">Every applicant is unique, and so is their case. You'll be assigned a dedicated case manager who provides one-on-one support, tailored advice, and constant communication, ensuring your specific needs are met.</p>
+              </div>
+            </div>
+            
+            <div className="why-reason">
+              <div className="why-reason-icon"><Users size={24} /></div>
+              <div>
+                <h3 className="why-reason-title">Experienced Visa Consultants</h3>
+                <p className="why-reason-desc">Our team comprises highly experienced and knowledgeable visa consultants who stay updated with the latest immigration laws and regulations. Their expertise is your advantage in navigating complex application processes.</p>
+              </div>
+            </div>
+
+            <div className="why-reason">
+              <div className="why-reason-icon"><BookOpen size={24} /></div>
+              <div>
+                <h3 className="why-reason-title">End-to-End Documentation Support</h3>
+                <p className="why-reason-desc">Documentation can be daunting. We provide comprehensive support in gathering, preparing, and reviewing all necessary documents, ensuring accuracy and compliance to avoid common pitfalls and rejections.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* EXPERIENCE & EXPERTISE */}
+      <section className="about-experience">
+        <div className="container">
+          <h2 className="why-choose-title">Our Experience & Expertise</h2>
+          <p className="why-choose-subtitle mb-0" style={{ marginBottom: 0 }}>Years of dedicated service helping thousands of clients achieve their visa goals.</p>
+          
+          <div className="experience-stats-grid">
+            <div className="exp-stat-box">
+              <div className="exp-stat-num">5000+</div>
+              <p className="mt-2 font-semibold" style={{ color: '#475569' }}>Happy Clients</p>
+            </div>
+            <div className="exp-stat-box">
+              <div className="exp-stat-num">95%</div>
+              <p className="mt-2 font-semibold" style={{ color: '#475569' }}>Success Rate</p>
+            </div>
+            <div className="exp-stat-box">
+              <div className="exp-stat-num">50+</div>
+              <p className="mt-2 font-semibold" style={{ color: '#475569' }}>Destinations</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* TRAVEL BUSINESS CTA */}
+      <section className="about-business">
+        <div className="container">
+          <h2 className="why-choose-title">Ready to Launch Your Own Travel Business? <Globe2 className="flex-center" style={{ display: 'inline', color: '#2563eb', marginLeft: '8px', verticalAlign: 'middle' }} size={36} /></h2>
+          <p className="why-choose-subtitle mx-auto" style={{ maxWidth: '800px', lineHeight: 1.6, margin: '0 auto 60px' }}>
+            Turn your passion for travel into a profitable business with Chem Overseas! Whether you are a beginner or looking to scale, we provide the ultimate toolkit to help you succeed in the tourism industry.
+          </p>
+
+          <div className="business-cards-grid">
+            <div className="biz-card">
+              <div className="biz-icon"><BookOpen size={40} style={{ color: '#475569' }} /></div>
+              <h3 className="biz-title">Expert Training</h3>
+              <p className="biz-desc">Master GDS and API systems like a pro with our comprehensive training programs.</p>
+            </div>
+            <div className="biz-card">
+              <div className="biz-icon"><LayoutTemplate size={40} style={{ color: '#d4af37' }} /></div>
+              <h3 className="biz-title">Your Own Brand</h3>
+              <p className="biz-desc">Get a fully branded website and tickets with your company logo.</p>
+            </div>
+            <div className="biz-card">
+              <div className="biz-icon"><CreditCard size={40} style={{ color: '#2563eb' }} /></div>
+              <h3 className="biz-title">Credit Facility</h3>
+              <p className="biz-desc">Financial support to help your business run smoothly.</p>
+            </div>
+            <div className="biz-card">
+              <div className="biz-icon"><TrendingUp size={40} style={{ color: '#dc2626' }} /></div>
+              <h3 className="biz-title">Growth Opportunities</h3>
+              <p className="biz-desc">Distributor and Agent IDs to expand your network.</p>
+            </div>
+            <div className="biz-card">
+              <div className="biz-icon"><Gift size={40} style={{ color: '#eab308' }} /></div>
+              <h3 className="biz-title">Big Rewards</h3>
+              <p className="biz-desc">Earn amazing prizes, from exclusive awards to a brand-new car for top performers!</p>
+            </div>
+            <div className="biz-card">
+              <div className="biz-icon"><Rocket size={40} style={{ color: '#3b82f6' }} /></div>
+              <h3 className="biz-title">6+ Years Experience</h3>
+              <p className="biz-desc">With over 6 years of industry experience, we are here to help you fly high.</p>
+            </div>
+          </div>
+
+          <div className="business-cta">
+            <h3 style={{ fontSize: '2rem', fontWeight: 700, color: 'var(--color-navy-dark)', marginBottom: '32px' }}>Contact us today and start your journey in the travel industry!</h3>
+            <a href="tel:+919996059974" className="btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '16px 32px', fontSize: '1.1rem', backgroundColor: 'var(--color-gold)', color: 'var(--color-navy-dark)', borderRadius: '8px', fontWeight: 700, textDecoration: 'none' }}>
+              <Phone size={20} /> Call +91 9996059974
+            </a>
           </div>
         </div>
       </section>

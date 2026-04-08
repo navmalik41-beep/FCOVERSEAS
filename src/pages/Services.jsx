@@ -78,8 +78,8 @@ const Services = () => {
                   {srv.desc}
                 </p>
                 <div style={{ marginTop: 'auto' }}>
-                  <Link to={`/contact?service=${srv.title}`} className="btn-outline text-gold border-gold">
-                    Inquire Now <ArrowRight size={16} className="inline ml-2" />
+                  <Link to={`/services/${srv.id}`} className="btn-outline text-gold border-gold">
+                    View Details <ArrowRight size={16} className="inline ml-2" />
                   </Link>
                 </div>
               </div>

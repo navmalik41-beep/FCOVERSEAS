@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Phone, Menu, X, Plane } from 'lucide-react';
+import { Phone, Menu, X, Home as HomeIcon, Briefcase, Info, Newspaper, Mail } from 'lucide-react';
 import './Navbar.css';
 
 const Navbar = () => {
@@ -22,19 +22,18 @@ const Navbar = () => {
   }, [location.pathname]);
 
   const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Services', path: '/services' },
-    { name: 'About Us', path: '/about' },
-    { name: 'News & Offers', path: '/news' },
-    { name: 'Contact', path: '/contact' },
+    { name: 'Home', path: '/', icon: <HomeIcon size={16} /> },
+    { name: 'Services', path: '/services', icon: <Briefcase size={16} /> },
+    { name: 'About Us', path: '/about', icon: <Info size={16} /> },
+    { name: 'News & Offers', path: '/news', icon: <Newspaper size={16} /> },
+    { name: 'Contact', path: '/contact', icon: <Mail size={16} /> },
   ];
 
   return (
     <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container navbar-container">
         <Link to="/" className="navbar-logo">
-          <Plane className="logo-icon" size={28} />
-          <span className="logo-text">Chem <span className="text-gold">Overseas</span></span>
+          <img src="/logo.png" alt="Chem Overseas Logo" className="logo-image" />
         </Link>
 
         <div className={`navbar-menu ${mobileMenuOpen ? 'active' : ''}`}>
@@ -43,8 +42,9 @@ const Navbar = () => {
               <Link 
                 key={link.name} 
                 to={link.path}
-                className={location.pathname === link.path ? 'active-link' : ''}
+                className={`nav-item ${location.pathname === link.path ? 'active-link' : ''}`}
               >
+                <span className="nav-icon">{link.icon}</span>
                 {link.name}
               </Link>
             ))}
