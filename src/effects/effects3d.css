@@ -1,0 +1,129 @@
+/* ============================================
+   3D EFFECTS — PREMIUM VISUAL ENHANCEMENTS
+   Only 3D transforms, shadows, and animations.
+   No layout, spacing, color, or font changes.
+   ============================================ */
+
+/* ---- PERSPECTIVE CONTAINER ---- */
+.perspective-container {
+  perspective: 1200px;
+}
+
+/* ---- 3D SERVICE / IMG CARDS ---- */
+.service-card,
+.img-card,
+.testimonial-card,
+.core-value-card,
+.biz-card,
+.exp-stat-box,
+.sd-feature-card,
+.blog-card,
+.partner-logo {
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
+}
+
+/* ---- BUTTONS: 3D PRESS EFFECT ---- */
+.btn-primary,
+.btn-outline,
+.sd-btn-primary,
+.sd-btn-outline,
+.submit-btn {
+  transform-style: preserve-3d;
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary:active,
+.sd-btn-primary:active {
+  transform: translateY(1px) scale(0.97) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(0, 0, 0, 0.15) !important;
+}
+
+.btn-outline:active,
+.sd-btn-outline:active {
+  transform: translateY(1px) scale(0.97) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.97) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ---- SCROLL ENTRANCE ANIMATIONS ---- */
+@keyframes fadeInUp3D {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotateX(8deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.scroll-reveal {
+  opacity: 0;
+  animation: fadeInUp3D 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.scroll-reveal-scale {
+  opacity: 0;
+  animation: fadeInScale 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Stagger delays for cards */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.10s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.20s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.30s; }
+
+/* ---- HERO PARALLAX SUBTLE DEPTH ---- */
+.hero-3d-layer {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ---- PROCESS STEP 3D ---- */
+.process-step {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ---- REDUCED MOTION ---- */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal-scale {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .service-card,
+  .img-card,
+  .testimonial-card,
+  .core-value-card,
+  .biz-card,
+  .exp-stat-box,
+  .btn-primary,
+  .btn-outline,
+  .sd-btn-primary,
+  .sd-btn-outline,
+  .submit-btn {
+    transition: none !important;
+  }
+}

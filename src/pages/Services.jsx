@@ -1,12 +1,41 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Globe, GraduationCap, Briefcase, Building, FileText, Users, ArrowRight } from 'lucide-react';
+import Tilt3DCard from '../effects/Tilt3DCard';
 
 const Services = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  // Scroll reveal observer
+  const observerRef = useRef(null);
+  const revealCallback = useCallback((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0) rotateX(0deg)';
+        observerRef.current?.unobserve(entry.target);
+      }
+    });
+  }, []);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    observerRef.current = new IntersectionObserver(revealCallback, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -30px 0px',
+    });
+
+    document.querySelectorAll('.reveal-3d').forEach((el) => {
+      observerRef.current.observe(el);
+    });
+
+    return () => observerRef.current?.disconnect();
+  }, [revealCallback]);
 
   const allServices = [
     { 
@@ -69,9 +98,25 @@ const Services = () => {
 
       <section className="section-padding">
         <div className="container">
-          <div className="grid-cols-2" style={{ gap: '40px' }}>
-            {allServices.map((srv) => (
-              <div key={srv.id} id={srv.id} className="service-card img-card" style={{ display: 'flex', flexDirection: 'column', backgroundImage: `url('${srv.bgImage}')` }}>
+          <div className="grid-cols-2 perspective-container" style={{ gap: '40px' }}>
+            {allServices.map((srv, index) => (
+              <Tilt3DCard
+                key={srv.id}
+                id={srv.id}
+                className="service-card img-card reveal-3d"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  backgroundImage: `url('${srv.bgImage}')`,
+                  opacity: 0,
+                  transform: 'translateY(40px) rotateX(8deg)',
+                  transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
+                  transitionDelay: `${index * 0.1}s`,
+                }}
+                maxTilt={7}
+                scale={1.03}
+                glowColor="rgba(212, 175, 55, 0.2)"
+              >
                 {srv.icon}
                 <h2 className="mb-4 text-2xl font-bold text-white">{srv.title}</h2>
                 <p className="text-white flex-grow leading-relaxed mb-6" style={{ opacity: 0.9 }}>
@@ -82,7 +127,7 @@ const Services = () => {
                     View Details <ArrowRight size={16} className="inline ml-2" />
                   </Link>
                 </div>
-              </div>
+              </Tilt3DCard>
             ))}
           </div>
         </div>

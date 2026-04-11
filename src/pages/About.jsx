@@ -1,12 +1,41 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Shield, Award, Users, Globe2, TrendingUp, BookOpen, CreditCard, LayoutTemplate, Phone, Gift, Rocket, Handshake, Target, Heart } from 'lucide-react';
+import Tilt3DCard from '../effects/Tilt3DCard';
 import './About.css';
 
 const About = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  // Scroll reveal observer
+  const observerRef = useRef(null);
+  const revealCallback = useCallback((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0) rotateX(0deg)';
+        observerRef.current?.unobserve(entry.target);
+      }
+    });
+  }, []);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    observerRef.current = new IntersectionObserver(revealCallback, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -30px 0px',
+    });
+
+    document.querySelectorAll('.reveal-3d').forEach((el) => {
+      observerRef.current.observe(el);
+    });
+
+    return () => observerRef.current?.disconnect();
+  }, [revealCallback]);
 
   return (
     <>
@@ -69,27 +98,27 @@ const About = () => {
           <h2 className="why-choose-title">Our Core Values</h2>
           <p className="why-choose-subtitle">The principles that guide everything we do at Chem Overseas.</p>
           
-          <div className="core-values-grid">
-            <div className="core-value-card">
+          <div className="core-values-grid perspective-container">
+            <Tilt3DCard className="core-value-card reveal-3d" style={{ opacity: 0, transform: 'translateY(40px) rotateX(8deg)', transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)', transitionDelay: '0s' }} maxTilt={10} scale={1.04} glowColor="rgba(212, 175, 55, 0.12)">
               <div className="core-value-icon"><Shield size={28} /></div>
               <h3 className="core-value-title">Integrity</h3>
               <p className="core-value-desc">We operate with complete transparency and honesty in all our dealings.</p>
-            </div>
-            <div className="core-value-card">
+            </Tilt3DCard>
+            <Tilt3DCard className="core-value-card reveal-3d" style={{ opacity: 0, transform: 'translateY(40px) rotateX(8deg)', transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)', transitionDelay: '0.08s' }} maxTilt={10} scale={1.04} glowColor="rgba(212, 175, 55, 0.12)">
               <div className="core-value-icon"><Award size={28} /></div>
               <h3 className="core-value-title">Excellence</h3>
               <p className="core-value-desc">We strive for the highest standards in every service we provide.</p>
-            </div>
-            <div className="core-value-card">
+            </Tilt3DCard>
+            <Tilt3DCard className="core-value-card reveal-3d" style={{ opacity: 0, transform: 'translateY(40px) rotateX(8deg)', transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)', transitionDelay: '0.16s' }} maxTilt={10} scale={1.04} glowColor="rgba(212, 175, 55, 0.12)">
               <div className="core-value-icon"><Users size={28} /></div>
               <h3 className="core-value-title">Dedication</h3>
               <p className="core-value-desc">We are committed to your success with personalized attention and support.</p>
-            </div>
-            <div className="core-value-card">
+            </Tilt3DCard>
+            <Tilt3DCard className="core-value-card reveal-3d" style={{ opacity: 0, transform: 'translateY(40px) rotateX(8deg)', transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)', transitionDelay: '0.24s' }} maxTilt={10} scale={1.04} glowColor="rgba(212, 175, 55, 0.12)">
               <div className="core-value-icon"><Globe2 size={28} /></div>
               <h3 className="core-value-title">Expertise</h3>
               <p className="core-value-desc">Deep knowledge of visa regulations and immigration processes worldwide.</p>
-            </div>
+            </Tilt3DCard>
           </div>
         </div>
       </section>
@@ -150,19 +179,19 @@ const About = () => {
           <h2 className="why-choose-title">Our Experience & Expertise</h2>
           <p className="why-choose-subtitle mb-0" style={{ marginBottom: 0 }}>Years of dedicated service helping thousands of clients achieve their visa goals.</p>
           
-          <div className="experience-stats-grid">
-            <div className="exp-stat-box">
+          <div className="experience-stats-grid perspective-container">
+            <Tilt3DCard className="exp-stat-box reveal-3d" style={{ opacity: 0, transform: 'translateY(40px) rotateX(8deg)', transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)', transitionDelay: '0s' }} maxTilt={8} scale={1.03} glowColor="rgba(212, 175, 55, 0.1)">
               <div className="exp-stat-num">5000+</div>
               <p className="mt-2 font-semibold" style={{ color: '#475569' }}>Happy Clients</p>
-            </div>
-            <div className="exp-stat-box">
+            </Tilt3DCard>
+            <Tilt3DCard className="exp-stat-box reveal-3d" style={{ opacity: 0, transform: 'translateY(40px) rotateX(8deg)', transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)', transitionDelay: '0.08s' }} maxTilt={8} scale={1.03} glowColor="rgba(212, 175, 55, 0.1)">
               <div className="exp-stat-num">95%</div>
               <p className="mt-2 font-semibold" style={{ color: '#475569' }}>Success Rate</p>
-            </div>
-            <div className="exp-stat-box">
+            </Tilt3DCard>
+            <Tilt3DCard className="exp-stat-box reveal-3d" style={{ opacity: 0, transform: 'translateY(40px) rotateX(8deg)', transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)', transitionDelay: '0.16s' }} maxTilt={8} scale={1.03} glowColor="rgba(212, 175, 55, 0.1)">
               <div className="exp-stat-num">50+</div>
               <p className="mt-2 font-semibold" style={{ color: '#475569' }}>Destinations</p>
-            </div>
+            </Tilt3DCard>
           </div>
         </div>
       </section>
@@ -175,37 +204,37 @@ const About = () => {
             Turn your passion for travel into a profitable business with Chem Overseas! Whether you are a beginner or looking to scale, we provide the ultimate toolkit to help you succeed in the tourism industry.
           </p>
 
-          <div className="business-cards-grid">
-            <div className="biz-card">
+          <div className="business-cards-grid perspective-container">
+            <Tilt3DCard className="biz-card reveal-3d" style={{ opacity: 0, transform: 'translateY(40px) rotateX(8deg)', transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)', transitionDelay: '0s' }} maxTilt={10} scale={1.04} glowColor="rgba(212, 175, 55, 0.1)">
               <div className="biz-icon"><BookOpen size={40} style={{ color: '#475569' }} /></div>
               <h3 className="biz-title">Expert Training</h3>
               <p className="biz-desc">Master GDS and API systems like a pro with our comprehensive training programs.</p>
-            </div>
-            <div className="biz-card">
+            </Tilt3DCard>
+            <Tilt3DCard className="biz-card reveal-3d" style={{ opacity: 0, transform: 'translateY(40px) rotateX(8deg)', transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)', transitionDelay: '0.08s' }} maxTilt={10} scale={1.04} glowColor="rgba(212, 175, 55, 0.1)">
               <div className="biz-icon"><LayoutTemplate size={40} style={{ color: '#d4af37' }} /></div>
               <h3 className="biz-title">Your Own Brand</h3>
               <p className="biz-desc">Get a fully branded website and tickets with your company logo.</p>
-            </div>
-            <div className="biz-card">
+            </Tilt3DCard>
+            <Tilt3DCard className="biz-card reveal-3d" style={{ opacity: 0, transform: 'translateY(40px) rotateX(8deg)', transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)', transitionDelay: '0.16s' }} maxTilt={10} scale={1.04} glowColor="rgba(212, 175, 55, 0.1)">
               <div className="biz-icon"><CreditCard size={40} style={{ color: '#2563eb' }} /></div>
               <h3 className="biz-title">Credit Facility</h3>
               <p className="biz-desc">Financial support to help your business run smoothly.</p>
-            </div>
-            <div className="biz-card">
+            </Tilt3DCard>
+            <Tilt3DCard className="biz-card reveal-3d" style={{ opacity: 0, transform: 'translateY(40px) rotateX(8deg)', transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)', transitionDelay: '0.24s' }} maxTilt={10} scale={1.04} glowColor="rgba(212, 175, 55, 0.1)">
               <div className="biz-icon"><TrendingUp size={40} style={{ color: '#dc2626' }} /></div>
               <h3 className="biz-title">Growth Opportunities</h3>
               <p className="biz-desc">Distributor and Agent IDs to expand your network.</p>
-            </div>
-            <div className="biz-card">
+            </Tilt3DCard>
+            <Tilt3DCard className="biz-card reveal-3d" style={{ opacity: 0, transform: 'translateY(40px) rotateX(8deg)', transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)', transitionDelay: '0.32s' }} maxTilt={10} scale={1.04} glowColor="rgba(212, 175, 55, 0.1)">
               <div className="biz-icon"><Gift size={40} style={{ color: '#eab308' }} /></div>
               <h3 className="biz-title">Big Rewards</h3>
               <p className="biz-desc">Earn amazing prizes, from exclusive awards to a brand-new car for top performers!</p>
-            </div>
-            <div className="biz-card">
+            </Tilt3DCard>
+            <Tilt3DCard className="biz-card reveal-3d" style={{ opacity: 0, transform: 'translateY(40px) rotateX(8deg)', transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)', transitionDelay: '0.4s' }} maxTilt={10} scale={1.04} glowColor="rgba(212, 175, 55, 0.1)">
               <div className="biz-icon"><Rocket size={40} style={{ color: '#3b82f6' }} /></div>
               <h3 className="biz-title">6+ Years Experience</h3>
               <p className="biz-desc">With over 6 years of industry experience, we are here to help you fly high.</p>
-            </div>
+            </Tilt3DCard>
           </div>
 
           <div className="business-cta">

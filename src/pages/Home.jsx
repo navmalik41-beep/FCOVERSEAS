@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -7,14 +7,45 @@ import {
   Building, FileText, Users, ArrowRight, Star,
   Award, HeartHandshake
 } from 'lucide-react';
+import Tilt3DCard from '../effects/Tilt3DCard';
+import { useParallax } from '../effects/useParallax';
 import './Home.css';
 
 const Home = () => {
   const navigate = useNavigate();
+  const heroParallaxRef = useParallax({ intensity: 12 });
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  // Scroll reveal observer for staggered card entrance
+  const observerRef = useRef(null);
+  const revealCallback = useCallback((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0) rotateX(0deg)';
+        observerRef.current?.unobserve(entry.target);
+      }
+    });
+  }, []);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    observerRef.current = new IntersectionObserver(revealCallback, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -30px 0px',
+    });
+
+    document.querySelectorAll('.reveal-3d').forEach((el) => {
+      observerRef.current.observe(el);
+    });
+
+    return () => observerRef.current?.disconnect();
+  }, [revealCallback]);
 
   const services = [
     { id: "tourist", icon: <Globe size={32} />, title: "Tourist Visa Assistance", desc: "Hassle-free tourist visas to explore your favorite destinations.", bgImage: "/images/bg_tourist.png" },
@@ -102,7 +133,8 @@ const Home = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="hero-text-box"
+            className="hero-text-box hero-3d-layer"
+            ref={heroParallaxRef}
           >
             <span className="hero-subtitle">Trusted Visa Consultancy Services</span>
             <h1 className="hero-title">Navigate the World <br/>With <span className="text-gold">Confidence</span></h1>
@@ -188,22 +220,27 @@ const Home = () => {
             <p className="text-muted mt-2">Comprehensive solutions for all your travel and immigration needs.</p>
           </div>
           
-          <div className="grid-cols-3">
+          <div className="grid-cols-3 perspective-container">
             {services.map((srv, index) => (
-              <motion.div 
+              <Tilt3DCard
                 key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="service-card img-card"
-                style={{ backgroundImage: `url(${srv.bgImage})` }}
+                className="service-card img-card reveal-3d"
+                style={{
+                  backgroundImage: `url(${srv.bgImage})`,
+                  opacity: 0,
+                  transform: 'translateY(40px) rotateX(8deg)',
+                  transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
+                  transitionDelay: `${index * 0.08}s`,
+                }}
+                maxTilt={8}
+                scale={1.04}
+                glowColor="rgba(212, 175, 55, 0.2)"
               >
                 <div className="service-icon">{srv.icon}</div>
                 <h3 className="service-title">{srv.title}</h3>
                 <p className="service-desc">{srv.desc}</p>
                 <Link to={`/services/${srv.id}`} className="service-link">Read More <ArrowRight size={16} /></Link>
-              </motion.div>
+              </Tilt3DCard>
             ))}
           </div>
         </div>
@@ -231,14 +268,14 @@ const Home = () => {
       <section className="section-padding process-section section-bg" style={{ backgroundImage: "url('/images/bg_worldmap.png')" }}>
         <div className="container">
           <h2 className="section-title text-center mb-12">Our Proven <span className="text-gold">Process</span></h2>
-          <div className="grid-cols-4 process-grid">
+          <div className="grid-cols-4 process-grid perspective-container">
             {processes.map((proc, i) => (
               <motion.div 
                 key={i}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
+                initial={{ opacity: 0, y: 30, rotateX: 10 }}
+                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.2 }}
+                transition={{ delay: i * 0.15, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className="process-step"
               >
                 <div className="process-num">{proc.num}</div>
@@ -288,14 +325,20 @@ const Home = () => {
           </div>
           
           <div className="grid-cols-2">
-            <div className="blog-card img-card" style={{ backgroundImage: `url(/images/bg_blog.png)` }}>
+            <Tilt3DCard
+              className="blog-card img-card"
+              style={{ backgroundImage: `url(/images/bg_blog.png)` }}
+              maxTilt={6}
+              scale={1.02}
+              glowColor="rgba(212, 175, 55, 0.15)"
+            >
               <div className="blog-content">
                 <span className="blog-date">Featured</span>
                 <h3>Work in Europe: Fast-track Schengen Work Permit</h3>
                 <p>Learn how to bypass the 4-5 months standard processing time and acquire your visa and work permit within 1 month through our exclusive channels.</p>
                 <Link to="/news" className="btn-outline mt-4 text-gold" style={{ borderColor: 'var(--color-gold)' }}>Read Article</Link>
               </div>
-            </div>
+            </Tilt3DCard>
             {/* Add more cards in real app */}
           </div>
         </div>
@@ -305,9 +348,22 @@ const Home = () => {
       <section className="section-padding">
         <div className="container text-center">
           <h2 className="section-title mb-12">Client <span className="text-gold">Testimonials</span></h2>
-          <div className="grid-cols-3 text-left">
+          <div className="grid-cols-3 text-left perspective-container">
             {testimonials.map((t, i) => (
-              <div key={i} className="testimonial-card img-card" style={{ backgroundImage: `url('${t.bgImage}')` }}>
+              <Tilt3DCard
+                key={i}
+                className="testimonial-card img-card reveal-3d"
+                style={{
+                  backgroundImage: `url('${t.bgImage}')`,
+                  opacity: 0,
+                  transform: 'translateY(40px) rotateX(8deg)',
+                  transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
+                  transitionDelay: `${i * 0.08}s`,
+                }}
+                maxTilt={6}
+                scale={1.03}
+                glowColor="rgba(212, 175, 55, 0.15)"
+              >
                 <div className="flex text-gold mb-4" style={{ gap: '4px' }}>
                   {[...Array(5)].map((_, j) => (
                     <Star 
@@ -320,7 +376,7 @@ const Home = () => {
                 </div>
                 <p className="italic text-white leading-relaxed">{t.text}</p>
                 <h4 className="mt-4 font-bold text-gold">- {t.name}</h4>
-              </div>
+              </Tilt3DCard>
             ))}
           </div>
         </div>

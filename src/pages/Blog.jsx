@@ -1,13 +1,42 @@
-import { useEffect } from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Calendar, User, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { newsData } from '../data/news';
+import Tilt3DCard from '../effects/Tilt3DCard';
 
 const Blog = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  // Scroll reveal observer
+  const observerRef = useRef(null);
+  const revealCallback = useCallback((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0) rotateX(0deg)';
+        observerRef.current?.unobserve(entry.target);
+      }
+    });
+  }, []);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    observerRef.current = new IntersectionObserver(revealCallback, {
+      threshold: 0.08,
+      rootMargin: '0px 0px -30px 0px',
+    });
+
+    document.querySelectorAll('.reveal-3d').forEach((el) => {
+      observerRef.current.observe(el);
+    });
+
+    return () => observerRef.current?.disconnect();
+  }, [revealCallback]);
 
   const posts = newsData;
 
@@ -27,9 +56,25 @@ const Blog = () => {
 
       <section className="section-padding">
         <div className="container">
-          <div className="grid-cols-2" style={{ gap: '40px' }}>
-            {posts.map((post) => (
-              <article key={post.id} className="blog-card img-card" style={{ display: 'flex', flexDirection: 'column', backgroundImage: 'url(/images/bg_blog.png)' }}>
+          <div className="grid-cols-2 perspective-container" style={{ gap: '40px' }}>
+            {posts.map((post, index) => (
+              <Tilt3DCard
+                key={post.id}
+                as="article"
+                className="blog-card img-card reveal-3d"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  backgroundImage: 'url(/images/bg_blog.png)',
+                  opacity: 0,
+                  transform: 'translateY(40px) rotateX(8deg)',
+                  transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
+                  transitionDelay: `${index * 0.1}s`,
+                }}
+                maxTilt={6}
+                scale={1.02}
+                glowColor="rgba(212, 175, 55, 0.15)"
+              >
                 <div style={{ padding: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <span className="text-gold font-bold text-xl uppercase tracking-widest">{post.category}</span>
                 </div>
@@ -46,7 +91,7 @@ const Blog = () => {
                     Read Full Article <ArrowRight size={16} />
                   </Link>
                 </div>
-              </article>
+              </Tilt3DCard>
             ))}
           </div>
         </div>
